@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Con Cariño para Tania!</title>
+    <style>
+        :root {
+            --heart-color: #ff3366;
+            --background-color: #ffe0e6; 
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: var(--background-color);
+            overflow: hidden; 
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            position: relative;
+        }
+
+        /* ------------------------------------- */
+        /* ESTILOS DEL CORAZÓN GRANDE CENTRAL */
+        /* ------------------------------------- */
+        .main-heart {
+            position: relative;
+            width: 200px; 
+            height: 200px;
+            transform: rotate(-45deg); 
+            background-color: var(--heart-color);
+            margin: 50px 0; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 5;
+            animation: pulse 1.5s infinite alternate; 
+        }
+
+        .main-heart::before,
+        .main-heart::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-color: var(--heart-color);
+            border-radius: 50%; 
+        }
+
+        .main-heart::before {
+            top: -100px; 
+            left: 0;
+        }
+
+        .main-heart::after {
+            left: 100px; 
+            top: 0;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1) rotate(-45deg); }
+            to { transform: scale(1.05) rotate(-45deg); }
+        }
+
+        /* ------------------------------------- */
+        /* ESTILOS DE SNOOPY Y MENSAJE */
+        /* ------------------------------------- */
+        .snoopy-container {
+            position: absolute; 
+            top: 150px; 
+            left: 50%;
+            transform: translateX(-350px); /* Posicionamiento a la izquierda */
+            z-index: 10;
+        }
+
+        .snoopy {
+            /* Ajustamos el tamaño para que la imagen se vea bien */
+            width: 150px; 
+            height: auto;
+        }
+        
+        .message {
+            position: absolute; 
+            bottom: 50px;
+            font-size: 3.5em;
+            color: var(--heart-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 100%; 
+            z-index: 10;
+        }
+
+        /* ------------------------------------- */
+        /* ESTILOS DE CORAZONES FLOTANTES */
+        /* ------------------------------------- */
+        .flying-heart {
+            width: 15px; 
+            height: 15px;
+            background-color: var(--heart-color);
+            position: absolute;
+            bottom: -50px; 
+            transform: rotate(-45deg);
+            opacity: 0.8;
+            pointer-events: none; 
+            animation: float-up linear infinite;
+            z-index: 1;
+        }
+
+        .flying-heart::before,
+        .flying-heart::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: var(--heart-color);
+            border-radius: 50%;
+        }
+
+        .flying-heart::before {
+            top: -7.5px;
+            left: 0;
+        }
+
+        .flying-heart::after {
+            left: 7.5px;
+            top: 0;
+        }
+
+        /* Animación de flotación */
+        @keyframes float-up {
+            0% { 
+                transform: translateY(0) rotate(-45deg); 
+                opacity: 0; 
+            }
+            10% { opacity: 0.8; }
+            80% { opacity: 0.8; }
+            100% { 
+                transform: translateY(-100vh) rotate(-45deg); 
+                opacity: 0; 
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="main-heart"></div>
+    
+    <div class="snoopy-container">
+        <img src="f2bcb9326487b0af7f914d47edc9048b.png" alt="Snoopy mandando besitos" class="snoopy">
+    </div>
+    
+    <div class="message">Te Amo Muchito Tania</div>
+
+    <script>
+        const body = document.body;
+        const numberOfHearts = 30; // Número de corazones flotantes
+
+        for (let i = 0; i < numberOfHearts; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('flying-heart');
+
+            // Posición inicial aleatoria (horizontalmente en el fondo)
+            const randomX = Math.random() * 100;
+            heart.style.left = `${randomX}vw`;
+
+            // Retraso aleatorio para que no aparezcan todos a la vez
+            const randomDelay = Math.random() * 8; 
+            heart.style.animationDelay = `${randomDelay}s`;
+
+            // Duración aleatoria para que floten a diferentes velocidades
+            const randomDuration = 8 + Math.random() * 10; 
+            heart.style.animationDuration = `${randomDuration}s`;
+            
+            body.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
